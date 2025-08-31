@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heart Rate from Camera — FaceMesh + Firebase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Heart Rate (Camera)</h1>
+    <p class="sub">Allow camera, keep forehead visible inside the box. Results saved to Firestore when available.</p>
+
+    <div class="video-wrap">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="stopBtn" disabled>Stop</button>
+      <span>FPS: <b id="fps">0</b></span>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="label">Estimated BPM</div>
+        <div class="value" id="bpm">--</div>
+        <div class="hint">Wait ~20–30s for stable reading</div>
+      </div>
+      <div class="card">
+        <div class="label">Signal Quality</div>
+        <div class="value" id="sq">--</div>
+        <div class="hint">0 (poor) — 1 (good)</div>
+      </div>
+    </div>
+
+    <canvas id="plot" width="800" height="160"></canvas>
+
+    <details class="tips">
+      <summary>Tips for accurate results</summary>
+      <ul>
+        <li>Use steady lighting (no flicker).</li>
+        <li>Sit still and align forehead inside the box.</li>
+        <li>Prefer desktop/laptop over mobile for consistent results.</li>
+      </ul>
+    </details>
+
+    <footer>Measurements will be saved to Firestore (replace firebase config in <code>app.js</code>).</footer>
+  </div>
+
+  <!-- MediaPipe FaceMesh -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <!-- Firebase (compat) - replace config in app.js -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
